@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Smart Expense Tracker</title>
+
+```
+<link rel="stylesheet" href="../static/css/style.css">
+
+<style>
+
+    body{
+        background:#f4f7fc;
+        font-family:Arial,sans-serif;
+    }
+
+    .profile-wrapper{
+        max-width:1200px;
+        margin:40px auto;
+        padding:20px;
+    }
+
+    .profile-header{
+        background:white;
+        border-radius:20px;
+        padding:30px;
+        display:flex;
+        align-items:center;
+        gap:25px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .profile-image{
+        width:120px;
+        height:120px;
+        border-radius:50%;
+        border:4px solid #2563eb;
+    }
+
+    .profile-info h2{
+        color:#111827;
+        margin-bottom:8px;
+    }
+
+    .profile-info p{
+        color:gray;
+    }
+
+    .edit-btn{
+        margin-left:auto;
+        background:#2563eb;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    .profile-grid{
+        display:grid;
+        grid-template-columns:2fr 1fr;
+        gap:25px;
+        margin-top:25px;
+    }
+
+    .card{
+        background:white;
+        padding:25px;
+        border-radius:18px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .card h3{
+        margin-bottom:20px;
+        color:#111827;
+    }
+
+    .form-group{
+        margin-bottom:18px;
+    }
+
+    .form-group label{
+        display:block;
+        margin-bottom:6px;
+        font-weight:bold;
+    }
+
+    .form-group input,
+    .form-group textarea{
+        width:100%;
+        padding:12px;
+        border:1px solid #ddd;
+        border-radius:10px;
+    }
+
+    .save-btn{
+        background:#22c55e;
+        color:white;
+        border:none;
+        padding:12px 20px;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    .menu-item{
+        display:block;
+        padding:15px;
+        text-decoration:none;
+        color:#111827;
+        border-radius:10px;
+        margin-bottom:10px;
+        background:#f9fafb;
+    }
+
+    .menu-item:hover{
+        background:#e5e7eb;
+    }
+
+    .logout{
+        color:red;
+    }
+
+    .info-box{
+    margin-top:15px;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 0;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.info-row span{
+    color:#6b7280;
+    font-weight:600;
+}
+
+.info-row strong{
+    color:#111827;
+}
+.sidebar{
+    width:250px;
+    height:100vh;
+    background:#111827;
+    position:fixed;
+    left:0;
+    top:0;
+    padding:20px;
+}
+
+.logo h2{
+    color:white;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.menu{
+    list-style:none;
+}
+
+.menu li{
+    margin-bottom:10px;
+}
+
+.menu a{
+    display:block;
+    padding:12px;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+}
+
+.menu a:hover,
+.menu a.active{
+    background:#2563eb;
+}
+
+.main-content{
+    margin-left:270px;
+    padding:30px;
+}
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="sidebar">
+...
+</div>
+
+<div class="main-content">
+    <div class="sidebar">
+
+    <div class="logo">
+        <h2>Expense Tracker</h2>
+    </div>
+
+    <ul class="menu">
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+        <li><a href="/add_expense">Add Expense</a></li>
+
+        <li><a href="/add_income">Add Income</a></li>
+
+        <li><a href="/reports" class="active">Reports</a></li>
+
+        <li><a href="/budget">Budget</a></li>
+
+        <li><a href="/profile">Profile</a></li>
+
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</div>
+
+<div class="profile-wrapper">
+
+```
+<!-- Profile Header -->
+
+<div class="profile-header">
+
+    {% if user[4] %}
+<img src="{{ url_for('static', filename='uploads/' + user[4]) }}"
+     class="profile-image">
+{% else %}
+<img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+     class="profile-image">
+{% endif %}
+    <div class="profile-info">
+
+        <h2>{{ user[0] if user[0] else session['user'] }}</h2>
+
+        <p>Smart Expense Tracker User</p>
+
+    </div>
+
+    <a href="/edit_profile">
+
+        <button class="edit-btn">
+
+            Edit Profile
+
+        </button>
+
+    </a>
+
+</div>
+
+<!-- Main Grid -->
+
+<div class="profile-grid">
+
+    <!-- Personal Information -->
+
+    <div class="card">
+
+        <h3>Personal Information</h3>
+
+        <div class="info-box">
+
+            <div class="info-row">
+                <span>Full Name</span>
+                <strong>{{ user[0] if user[0] else 'Not Added' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Email</span>
+                <strong>{{ user[1] }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Phone Number</span>
+                <strong>{{ user[2] if user[2] else 'Not Added' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Address</span>
+                <strong>{{ user[3] if user[3] else 'Not Added' }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Account Settings -->
+
+    <div class="card">
+
+        <h3>Account Settings</h3>
+
+        <a href="/edit_profile" class="menu-item">
+            👤 Edit Profile
+        </a>
+
+        <a href="/change_password" class="menu-item">
+            🔒 Change Password
+        </a>
+
+        <a href="/notifications" class="menu-item">
+            🔔 Notifications
+        </a>
+
+        <a href="/privacy" class="menu-item">
+            🛡 Privacy Settings
+        </a>
+
+        <a href="/security" class="menu-item">
+            ⚙ Security Settings
+        </a>
+
+        <a href="/logout" class="menu-item logout">
+            🚪 Logout
+        </a>
+
+    </div>
+
+</div>
+```
+
+</div>
+<div class="danger-zone">
+
+    <h3>⚠ Danger Zone</h3>
+
+    <p>
+        Permanently remove all expenses, income records and budget data.
+        This action cannot be undone.
+    </p>
+
+    <form action="/reset_data" method="POST">
+
+        <button
+            type="submit"
+            class="danger-btn"
+            onclick="return confirm('Are you sure you want to reset all financial data?')">
+
+            🗑 Reset Financial Data
+
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+</body>
+</html>

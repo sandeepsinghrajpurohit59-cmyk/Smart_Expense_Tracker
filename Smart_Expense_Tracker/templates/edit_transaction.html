@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Transaction</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.edit-card{
+    background:white;
+    width:500px;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+.edit-card h1{
+    text-align:center;
+    margin-bottom:25px;
+    color:#111827;
+}
+
+.form-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#374151;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #d1d5db;
+    border-radius:10px;
+    font-size:15px;
+}
+
+.btn{
+    width:100%;
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.back-btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    text-decoration:none;
+    color:#2563eb;
+    font-weight:600;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="edit-card">
+
+<h1>✏ Edit {{ transaction_type }}</h1>
+
+<form method="POST">
+
+{% if transaction_type == "Expense" %}
+
+<div class="form-group">
+<label>Amount</label>
+<input type="number" step="0.01" name="amount" value="{{ transaction[1] }}" required>
+</div>
+
+<div class="form-group">
+<label>Category</label>
+<input type="text" name="category" value="{{ transaction[2] }}" required>
+</div>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" name="date" value="{{ transaction[3] }}" required>
+</div>
+
+<div class="form-group">
+<label>Description</label>
+<input type="text" name="description" value="{{ transaction[4] }}">
+</div>
+
+{% else %}
+
+<div class="form-group">
+<label>Amount</label>
+<input type="number" step="0.01" name="amount" value="{{ transaction[1] }}" required>
+</div>
+
+<div class="form-group">
+<label>Source</label>
+<input type="text" name="source" value="{{ transaction[2] }}" required>
+</div>
+
+<div class="form-group">
+<label>Date</label>
+<input type="date" name="date" value="{{ transaction[3] }}" required>
+</div>
+
+{% endif %}
+
+<button class="btn">
+Update Transaction
+</button>
+
+</form>
+
+<a href="/dashboard" class="back-btn">
+← Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Edit Profile</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.profile-card{
+
+    width:700px;
+    background:white;
+    border-radius:20px;
+    padding:40px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.header{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.profile-pic{
+
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid #2563eb;
+
+    margin:auto;
+    display:block;
+}
+
+.header h2{
+    margin-top:15px;
+    color:#111827;
+}
+
+.header p{
+    color:#6b7280;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#374151;
+}
+
+.form-group input,
+.form-group textarea{
+
+    width:100%;
+    padding:14px;
+
+    border:1px solid #d1d5db;
+    border-radius:12px;
+
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+
+    border-color:#2563eb;
+
+}
+
+.btn-group{
+    display:flex;
+    gap:15px;
+}
+
+.save-btn{
+
+    flex:1;
+
+    background:#2563eb;
+    color:white;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:600;
+}
+
+.back-btn{
+
+    flex:1;
+
+    background:#e5e7eb;
+    color:#111827;
+
+    border:none;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    text-decoration:none;
+
+    text-align:center;
+}
+
+.save-btn:hover{
+    background:#1d4ed8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="profile-card">
+
+    <div class="header">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+             class="profile-pic">
+
+        <h2>Edit Profile</h2>
+
+        <p>Update your personal information</p>
+
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                name="name"
+                value="{{ user[0] if user[0] else '' }}"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Phone Number</label>
+
+            <input
+                type="text"
+                name="phone"
+                value="{{ user[2] if user[2] else '' }}">
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Address</label>
+
+            <textarea
+                rows="4"
+                name="address">{{ user[3] if user[3] else '' }}</textarea>
+
+        </div>
+        <div class="form-group">
+
+<label>Profile Photo</label>
+
+<input
+type="file"
+name="photo">
+
+</div>
+
+
+        <div class="btn-group">
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <a href="/profile" class="back-btn">
+                Back
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
