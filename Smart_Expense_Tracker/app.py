@@ -290,6 +290,24 @@ def dashboard():
         top_category_name = "No Data"
         top_category_amount = 0
         
+    cursor.execute(
+    """
+    SELECT amount
+    FROM budget
+    WHERE user_email=?
+    ORDER BY id DESC
+    LIMIT 1
+    """,
+    (session["user"],)
+    )
+
+    budget = cursor.fetchone()
+
+    if budget:
+        budget_amount = budget[0]
+    else:
+        budget_amount = 0
+        
     # Total Transactions
     total_transactions = len(transactions)
 
@@ -324,7 +342,8 @@ def dashboard():
         top_category_amount=top_category_amount,
         total_transactions=total_transactions,
         savings=savings,
-        highest_category=highest_category
+        highest_category=highest_category,
+        budget_amount=budget_amount
     )
 @app.route("/delete_transaction/<int:transaction_id>")
 def delete_transaction(transaction_id):
