@@ -823,7 +823,8 @@ tr:hover{
 </div>
 
 </div>
-{% if total_expense > budget_amount %}
+
+{% if budget_amount is defined and total_expense > budget_amount %}
 <div class="alert-danger">
     🚨 Budget Exceeded by ₹{{ total_expense - budget_amount }}
 </div>
