@@ -321,7 +321,7 @@ def dashboard():
     selected_filter = request.args.get("filter", "all")
     selected_category = request.args.get("category", "all")
     selected_month = request.args.get("month", "all")
-
+    print("Budget Amount =", budget_amount)
     return render_template(
         "dashboard.html",
         transactions=transactions,
