@@ -235,6 +235,7 @@
     display:none;
     position:absolute;
     right:0;
+    z-index: 9999;
     top:65px;
     background:white;
     min-width:220px;
@@ -1121,7 +1122,7 @@ document.addEventListener("click", function(event){
         document.getElementById("profileMenu");
 
     let profilePic =
-        document.querySelector(".profile-pic");
+        document.querySelector("-pic");
 
     if(
         !profilePic.contains(event.target)
