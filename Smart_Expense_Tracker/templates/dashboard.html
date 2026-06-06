@@ -830,9 +830,13 @@ tr:hover{
     🚨 Budget Exceeded by ₹{{ total_expense - budget_amount }}
 </div>
 
-{% elif total_expense >= budget_amount * 0.8 %}
+{% elif budget_amount > 0 and total_expense >= budget_amount * 0.8 %}
 <div class="alert-warning">
-    ⚠ You have used {{ ((total_expense/budget_amount)*100)|round(1) }}% of your budget.
+   {% if budget_amount > 0 %}
+    ⚠️ You have used {{ ((total_expense/budget_amount)*100)|round(1) }}% of your budget.
+{% else %}
+    ⚠️ No budget has been set yet.
+{% endif %}
 </div>
 
 {% endif %}
